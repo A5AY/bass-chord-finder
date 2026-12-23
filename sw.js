@@ -1,5 +1,5 @@
 // オフラインでも起動できるようにアプリ本体をキャッシュ。更新はバックグラウンドで取り込む。
-const CACHE = 'bass-chord-v1';
+const CACHE = 'bass-chord-v2';
 const FILES = ['./', 'index.html', 'analysis.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
