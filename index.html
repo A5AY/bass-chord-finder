@@ -124,7 +124,82 @@
   .foot { margin-top: 18px; color: var(--faint); font-size: 12px; display: flex; gap: 18px; flex-wrap: wrap; }
   kbd { font: 11px var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--muted); }
 
+  /* ---------- live scope ---------- */
+  :root { --violet: #b2a4ff; --violet-dim: rgba(178,164,255,.13); --fn-t: #5fc08a; --fn-sd: #7aa7ff; --fn-d: #f2a13b; }
+  .scope { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: stretch; margin-top: -4px; }
+  .scope-wrap { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: default; }
+  .scope-wrap.idle { cursor: pointer; }
+  #scope { width: 100%; height: 76px; display: block; }
+  .scope-mode { position: absolute; top: 6px; right: 6px; transform: scale(.86); transform-origin: top right; opacity: .8; }
+  .readout { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px; }
+  .rd-note { font: 600 30px/1 var(--display); font-variant-numeric: tabular-nums; transition: opacity .3s; }
+  .rd-note.dim { opacity: .25; }
+  .rd-sub { color: var(--faint); font: 11px/1.3 var(--mono); }
+  .cents { position: relative; width: 104px; height: 4px; border-radius: 2px; background: var(--surface-2); margin-top: 4px; }
+  .cents::before { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 10px; background: var(--line-2); }
+  .cents i { position: absolute; top: -2px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--green); left: 50%; transition: left .1s; }
+  .cents i.off { background: var(--amber); }
+
+  /* ---------- bar degree ---------- */
+  .bar .deg { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 600 13px/1 var(--display); color: var(--violet); }
+  .fn { font: 500 10.5px/1 var(--sans); padding: 3px 7px; border-radius: 5px; letter-spacing: .02em; }
+  .fn-T { color: var(--fn-t); background: rgba(95,192,138,.13); }
+  .fn-SD { color: var(--fn-sd); background: rgba(122,167,255,.13); }
+  .fn-D { color: var(--fn-d); background: rgba(242,161,59,.14); }
+
+  /* ---------- theory ---------- */
+  .theory[hidden] { display: none; }
+  .ghost { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--muted); font-size: 12px; }
+  .ghost:hover { color: var(--fg); border-color: var(--line-2); }
+  .ghost.on { color: var(--amber); border-color: var(--amber); }
+  .tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .card.wide { grid-column: 1 / -1; }
+  .kicker { color: var(--faint); font-size: 11px; letter-spacing: .08em; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .q-btn { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--muted); font-size: 10px; line-height: 14px; text-align: center; padding: 0; }
+  .q-btn:hover { color: var(--violet); border-color: var(--violet); }
+  .big { font: 600 30px/1.15 var(--display); }
+  .sub2 { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--violet-dim); color: #d9d2ff; font-size: 12.5px; line-height: 1.65; }
+  .cands { margin-top: 10px; color: var(--faint); font-size: 12px; }
+  .term { color: var(--violet); border-bottom: 1px dotted currentColor; padding: 0; border-radius: 0; font-size: inherit; line-height: inherit; }
+  .term:hover { color: #d4cbff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font: 500 12px/1 var(--sans); padding: 6px 9px; border-radius: 7px; background: var(--surface-2); color: var(--muted); border: 1px solid transparent; }
+  .chip.tonic { background: var(--violet); color: #1a1530; font-weight: 700; }
+  .chip.pent { color: var(--fg); border-color: var(--line-2); }
+  .chip.now { border-color: var(--amber); color: var(--amber); }
+  .scale-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .fret { width: 100%; height: auto; margin-top: 12px; display: block; }
+  .hint { color: var(--faint); font-size: 11.5px; margin-top: 8px; }
+  .items { display: grid; gap: 10px; }
+  .item { border-left: 2px solid var(--line-2); padding: 2px 0 2px 14px; }
+  .item.named { border-left-color: var(--violet); }
+  .item h3 { margin: 0; font: 600 15px/1.4 var(--sans); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .item h3 .lbl { font: 500 12.5px/1 var(--display); color: var(--violet); letter-spacing: .02em; }
+  .item h3 .where { font: 400 11px/1 var(--mono); color: var(--faint); }
+  .item p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .item .chips { margin-top: 6px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+  .flow .arr { color: var(--faint); font-size: 11px; }
+
+  /* ---------- learn drawer ---------- */
+  .learn { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: #191b20; border-left: 1px solid var(--line-2);
+           box-shadow: -20px 0 50px rgba(0,0,0,.45); transform: translateX(105%); transition: transform .25s ease; z-index: 20; overflow-y: auto; }
+  .learn.open { transform: none; }
+  .learn-in { padding: 22px 24px 40px; }
+  .learn .close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; color: var(--muted); font-size: 18px; }
+  .learn .close:hover { background: var(--surface-2); color: var(--fg); }
+  .learn h3 { font: 600 22px/1.3 var(--display); margin: 6px 0 12px; padding-right: 30px; }
+  .learn p { color: #c9ccd2; font-size: 14px; line-height: 1.85; margin: 0 0 12px; white-space: pre-line; }
+  .learn .more { color: var(--violet); font-size: 13px; padding: 0; }
+  .learn .ex { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .learn .ex .chips { margin: 10px 0 12px; }
+  .learn .rel { margin-top: 18px; }
+
   @media (max-width: 820px) {
+    .tgrid { grid-template-columns: 1fr; }
+    .scope { grid-template-columns: 1fr; }
     .deck { grid-template-columns: 1fr; justify-items: center; }
     .opts { justify-items: center; }
     .sheet { grid-template-columns: repeat(2, 1fr); }
@@ -185,6 +260,18 @@
       <div class="opt"><span>カウント</span><div class="seg" id="ciSeg"><button data-v="1" aria-pressed="true">1小節</button><button data-v="0" aria-pressed="false">なし</button></div></div>
       <div class="opt"><span>クリック</span><input type="range" id="clickVol" min="0" max="1" step="0.05" value="0.5" aria-label="クリック音量"></div>
     </div>
+
+    <div class="scope">
+      <div class="scope-wrap idle" id="scopeWrap" title="クリックで入力に接続">
+        <canvas id="scope"></canvas>
+        <div class="seg scope-mode" id="scopeSeg"><button data-v="flow" aria-pressed="true">流れる</button><button data-v="osc" aria-pressed="false">揺れる</button></div>
+      </div>
+      <div class="readout">
+        <div class="rd-note dim" id="rdNote">—</div>
+        <div class="rd-sub" id="rdSub">入力待ち</div>
+        <div class="cents" title="音程のずれ（±50セント）"><i id="rdCents"></i></div>
+      </div>
+    </div>
   </section>
 
   <div class="sheet-head"><h2>コード</h2><span class="meta" id="sheetMeta"></span></div>
@@ -195,6 +282,15 @@
     </div>
   </div>
 
+  <section class="theory" id="theory" hidden>
+    <div class="sheet-head"><h2>進行を読む</h2><button class="ghost" id="playProg">この進行をコードで鳴らす</button></div>
+    <div class="tgrid">
+      <div class="card" id="keyCard"></div>
+      <div class="card" id="scaleCard"></div>
+      <div class="card wide" id="progCard"></div>
+    </div>
+  </section>
+
   <div class="roll">
     <div class="roll-head"><span>検出した音</span><span id="rollMeta"></span></div>
     <canvas id="roll"></canvas>
@@ -203,11 +299,18 @@
   <div class="foot">
     <span><kbd>Space</kbd> 録音 / 停止</span>
     <span>小節をクリックすると、その小節だけ聴けます</span>
+    <span>紫の下線の言葉はクリックで解説が出ます</span>
     <span>音声はこのブラウザの中だけで処理され、外部に送られません</span>
   </div>
 </div>
 
+<aside class="learn" id="learn" aria-hidden="true">
+  <button class="close" id="learnClose" aria-label="閉じる">×</button>
+  <div class="learn-in" id="learnBody"></div>
+</aside>
+
 <script src="analysis.js"></script>
+<script src="theory.js"></script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');</script>
 <script>
 (() => {
@@ -217,6 +320,8 @@
   let ctx = null, stream = null, srcNode = null, recNode = null, sink = null;
   let chunks = [], recording = false, clicks = [];
   let take = null, rafId = 0, stopTimer = 0, player = null;
+  let analyser = null, splitter = null, inputChannelCount = 1, theory = null;
+  const Th = window.Theory;
 
   // ---------- segmented controls ----------
   const segVal = {};
@@ -231,7 +336,7 @@
       onChange && onChange(b.dataset.v);
     });
   }
-  bindSeg('chanSeg'); bindSeg('sigSeg', drawBeats); bindSeg('barsSeg', () => { if (!take || !take.results) renderEmptySheet(); }); bindSeg('ciSeg');
+  bindSeg('chanSeg', () => routeScope()); bindSeg('sigSeg', drawBeats); bindSeg('barsSeg', () => { if (!take || !take.results) renderEmptySheet(); }); bindSeg('ciSeg');
 
   // ---------- tempo ----------
   const clampBpm = (v) => Math.max(40, Math.min(240, Math.round(v) || 90));
@@ -302,6 +407,9 @@
       recNode.connect(sink);
     }
     srcNode.connect(recNode);
+    if (!analyser) { analyser = ctx.createAnalyser(); analyser.fftSize = 8192; analyser.smoothingTimeConstant = 0; }
+    splitter = ctx.createChannelSplitter(2);
+    srcNode.connect(splitter);
     const track = stream.getAudioTracks()[0], st = track.getSettings();
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
     $('deviceSel').innerHTML = devs.map((d) => `<option value="${d.deviceId}">${esc(d.label || 'Audio input')}</option>`).join('');
@@ -309,6 +417,9 @@
     $('latency').value = Math.round(((ctx.outputLatency || 0) + (ctx.baseLatency || 0) + (st.latency || 0)) * 1000);
     $('inputLabel').textContent = shorten(track.label || '入力');
     $('inputPill').classList.add('live');
+    inputChannelCount = st.channelCount || 1;
+    routeScope();
+    startScope();
   }
 
   function onWorklet(e) {
@@ -431,7 +542,10 @@
     const lat = take.demo ? 0 : (+$('latency').value || 0) / 1000;
     take.downbeatRel = take.downbeat + lat - take.startTime;
     take.results = A.analyzeBars(take.pitch, take.downbeatRel, take.barDur, take.beats, take.barsDone);
-    renderSheet(take.results);
+    const bars = take.results.map((r) => (r.best ? { root: r.best.root, quality: r.best.quality, noThird: !!r.best.noThird } : null));
+    theory = Th.analyzeProgression(bars);
+    renderSheet(take.results, theory);
+    renderTheory(theory);
     drawRoll();
   }
 
@@ -480,10 +594,11 @@
   function renderEmptySheet(n) {
     n = n || +segVal.barsSeg;
     if (!take || !take.results) $('sheetMeta').textContent = '';
+    $('theory').hidden = true;
     $('sheet').innerHTML = Array.from({ length: n }, (_, i) =>
       `<div class="bar"><div class="no">${i + 1}</div><div class="chord empty">—</div></div>`).join('');
   }
-  function renderSheet(results) {
+  function renderSheet(results, th) {
     $('sheet').innerHTML = results.map((r, i) => {
       if (!r.best) return `<div class="bar"><div class="no">${r.bar}</div><div class="chord empty">N.C.</div><div class="notes">音なし</div></div>`;
       const b = r.best;
@@ -491,7 +606,8 @@
       return `<button class="bar playable" data-i="${i}" title="${r.bar}小節目を聴く">
         <div class="no">${r.bar}</div>
         <div class="chord">${chord}</div>
-        ${b.noThird ? '<span class="tag">3度なし — 長短どちらも可</span>' : ''}
+        ${degHtml(th && th.degrees[i])}
+        ${b.noThird ? `<span class="tag">3度なし${th && th.degrees[i] && th.degrees[i].resolvedName ? ` — キーから見ると ${acc(th.degrees[i].resolvedName)} が自然` : ' — 長短どちらも可'}</span>` : ''}
         <div class="notes">${r.notes.map(acc).join(' · ')}</div>
         <div class="alts">候補 ${r.candidates.map((c) => acc(c.name).replace('b5', '♭5')).join(', ')}</div>
       </button>`;
@@ -558,6 +674,292 @@
     $('listenBtn').innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
   }
 
+  // ---------- live scope (波形 + 音名) ----------
+  const COLS = 360;
+  const hist = new Float32Array(COLS), marks = new Uint8Array(COLS);
+  let head = 0, lastScopeT = 0, scopeOn = false, scopeMode = 'flow', frameNo = 0, lastBeatK = -1;
+  let scopeBuf = null, liveNote = null, liveNoteT = 0;
+
+  function routeScope() {
+    if (!splitter || !analyser) return;
+    splitter.disconnect();
+    const ch = segVal.chanSeg;
+    if (ch === 'mix') { splitter.connect(analyser, 0); if (inputChannelCount > 1) splitter.connect(analyser, 1); }
+    else splitter.connect(analyser, Math.min(+ch || 0, inputChannelCount - 1));
+  }
+  function startScope() {
+    $('scopeWrap').classList.remove('idle');
+    $('scopeWrap').title = '';
+    if (scopeOn) return;
+    scopeOn = true;
+    scopeBuf = new Float32Array(analyser.fftSize);
+    requestAnimationFrame(scopeLoop);
+  }
+  function sizeCanvas(cv) {
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { g, W, H };
+  }
+  function scopeLoop() {
+    analyser.getFloatTimeDomainData(scopeBuf);
+    const now = ctx.currentTime, dt = lastScopeT ? now - lastScopeT : 1 / 60;
+    lastScopeT = now;
+    const nNew = Math.min(scopeBuf.length, Math.max(64, Math.round(dt * ctx.sampleRate)));
+    let pk = 0;
+    for (let i = scopeBuf.length - nNew; i < scopeBuf.length; i++) { const v = Math.abs(scopeBuf[i]); if (v > pk) pk = v; }
+    let mk = 0;
+    if (recording && take && now >= take.t0 && now < take.end) {
+      const k = Math.floor((now - take.t0) / take.beatDur);
+      if (k !== lastBeatK) { lastBeatK = k; mk = (k - take.ciBeats) % take.beats === 0 && k >= take.ciBeats ? 2 : 1; }
+    }
+    hist[head] = pk; marks[head] = mk; head = (head + 1) % COLS;
+    drawScope();
+    if (++frameNo % 6 === 0) livePitch();
+    requestAnimationFrame(scopeLoop);
+  }
+  function drawScope() {
+    const { g, W, H } = sizeCanvas($('scope')), mid = H / 2;
+    g.clearRect(0, 0, W, H);
+    const color = recording ? '#f2a13b' : '#b2a4ff';
+    if (scopeMode === 'flow') {
+      const cw = W / COLS;
+      for (let i = 0; i < COLS; i++) {
+        const idx = (head + i) % COLS, x = i * cw;
+        if (marks[idx]) { g.fillStyle = marks[idx] === 2 ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.08)'; g.fillRect(x, 0, 1, H); }
+        const h = Math.min(1, Math.sqrt(hist[idx])) * (mid - 4);
+        if (h < 0.5) continue;
+        g.globalAlpha = 0.35 + 0.65 * (i / COLS);
+        g.fillStyle = color;
+        g.fillRect(x, mid - h, Math.max(1, cw - 0.4), h * 2);
+      }
+      g.globalAlpha = 1;
+    } else {
+      // 立ち上がりのゼロクロスで揃えて、波の形を止めて見せる
+      const b = scopeBuf, span = Math.min(b.length - 1, Math.round(ctx.sampleRate * 0.05));
+      let start = b.length - span - 1;
+      for (let i = b.length - span - 1; i > b.length - span - 1 - Math.round(ctx.sampleRate / 30) && i > 0; i--) {
+        if (b[i - 1] < 0 && b[i] >= 0) { start = i; break; }
+      }
+      let pk = 0; for (let i = start; i < start + span; i++) pk = Math.max(pk, Math.abs(b[i]));
+      const gain = (mid - 6) / Math.max(pk, 0.02);
+      g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(0, mid + .5); g.lineTo(W, mid + .5); g.stroke();
+      g.strokeStyle = color; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < span; i += 2) { const x = (i / span) * W, y = mid - b[start + i] * gain; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
+    }
+  }
+  function livePitch() {
+    let pk = 0; for (let i = 0; i < scopeBuf.length; i++) { const v = Math.abs(scopeBuf[i]); if (v > pk) pk = v; }
+    const now = performance.now();
+    if (pk >= 0.01) {
+      const r = A.detectPitches(scopeBuf, ctx.sampleRate);
+      const fr = r.frames.filter((f) => f.midi !== null);
+      if (fr.length >= 2) {
+        const ms = fr.map((f) => f.midi).sort((a, b) => a - b), midi = ms[Math.floor(ms.length / 2)];
+        const fs = fr.filter((f) => f.midi === midi).map((f) => f.freq).sort((a, b) => a - b), freq = fs[Math.floor(fs.length / 2)];
+        liveNote = { midi, freq, cents: 1200 * Math.log2(freq / (440 * Math.pow(2, (midi - 69) / 12))) };
+        liveNoteT = now;
+      }
+    }
+    const el = $('rdNote');
+    if (liveNote && now - liveNoteT < 600) {
+      el.textContent = acc(A.noteName(liveNote.midi)); el.classList.remove('dim');
+      $('rdSub').textContent = `${liveNote.freq.toFixed(1)} Hz  ${liveNote.cents >= 0 ? '+' : ''}${Math.round(liveNote.cents)}¢`;
+      const c = Math.max(-50, Math.min(50, liveNote.cents));
+      $('rdCents').style.left = 50 + c + '%';
+      $('rdCents').classList.toggle('off', Math.abs(c) > 10);
+    } else {
+      el.classList.add('dim');
+      $('rdSub').textContent = stream ? '弾くと音名が出ます' : '入力待ち';
+      $('rdCents').style.left = '50%'; $('rdCents').classList.remove('off');
+    }
+  }
+  function drawScopeIdle() {
+    const { g, W, H } = sizeCanvas($('scope'));
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#5d626b'; g.font = '12px -apple-system, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('クリックして入力に接続すると、ここに波形が出ます', W / 2, H / 2);
+  }
+
+  // ---------- theory rendering ----------
+  const term = (id, label) => `<button class="term" data-term="${id}">${esc(label || Th.GLOSSARY[id].title)}</button>`;
+  const qBtn = (id) => `<button class="q-btn" data-term="${id}" aria-label="${esc(Th.GLOSSARY[id].title)}とは">?</button>`;
+  const termChips = (ids) => ids && ids.length ? `<div class="chips">${ids.map((id) => term(id)).join('<span class="arr" style="color:var(--line-2)">·</span>')}</div>` : '';
+  function degHtml(d) {
+    if (!d) return '';
+    return `<div class="deg"><span>${d.numeral}</span>${d.fn ? `<span class="fn fn-${d.fn}">${d.fnLabel}</span>` : ''}</div>`;
+  }
+  let scaleView = 'scale';
+  function diatonicHtml(th) {
+    const notes = th.scale.notes, used = new Set(th.degrees.filter(Boolean).map((d) => d.numeral.replace(/(maj7|m7♭5|m7|7|sus4|aug)$/, (q) => (q === 'm7' ? 'm' : q === 'm7♭5' ? 'dim' : ''))));
+    const mod = (n) => ((n % 12) + 12) % 12;
+    const chips = notes.map((n, k) => {
+      const i3 = mod(notes[(k + 2) % 7].pc - n.pc), i5 = mod(notes[(k + 4) % 7].pc - n.pc);
+      const q = i3 === 4 && i5 === 7 ? '' : i3 === 3 && i5 === 7 ? 'm' : i3 === 3 && i5 === 6 ? 'dim' : 'aug';
+      const num = Th.numeral(mod(n.pc - th.key.tonic), q);
+      return `<span class="chip${used.has(num) ? ' now' : ''}" title="${num}"><b style="font-weight:600">${esc(acc(n.name))}${q === 'dim' ? 'dim' : q}</b> <span style="opacity:.6;font-size:10.5px">${num}</span></span>`;
+    });
+    return `<div class="chips">${chips.join('')}</div>`;
+  }
+  function renderTheory(th) {
+    if (!th) { $('theory').hidden = true; return; }
+    $('theory').hidden = false;
+    const k = th.key;
+    const modeTerm = k.mode === 'ionian' ? 'ionian' : k.mode === 'aeolian' ? 'aeolian' : k.mode;
+    $('keyCard').innerHTML = `
+      <div class="kicker">キー ${qBtn('key')}</div>
+      <div class="big">${esc(acc(k.name))}</div>
+      <div class="sub2">モード: ${term(modeTerm, k.modeEn + (k.mode === 'ionian' || k.mode === 'aeolian' ? '' : '（' + k.modeJa + '）'))}　·　${term('mode', 'モードとは')}</div>
+      ${th.ambiguity ? `<div class="note">${esc(acc(th.ambiguity.text))}<br>${th.ambiguity.terms.map((t) => term(t)).join(' ')}</div>` : ''}
+      ${(() => { const cs = th.candidates.filter((c) => k.score - c.score < ((c.mode === 'ionian' || c.mode === 'aeolian') ? 0.45 : 0.15)).slice(0, 2); return cs.length && !th.ambiguity ? `<div class="cands">ほかの候補: ${cs.map((c) => esc(acc(c.name))).join('、')}</div>` : ''; })()}
+      <div class="kicker" style="margin-top:18px">このキーの${term('diatonic', 'ダイアトニックコード')}</div>
+      ${diatonicHtml(th)}
+      <div class="hint">オレンジの枠が、今回の進行で使われたコードです。</div>`;
+    renderScale(th);
+
+    const fns = th.degrees.filter(Boolean);
+    const flow = `<div class="flow"><span class="kicker" style="margin:0 6px 0 0">流れ ${qBtn('function')}</span>${fns.map((d, i) =>
+      `${i ? '<span class="arr">→</span>' : ''}${d.fn ? `<span class="fn fn-${d.fn}">${d.fnLabel}</span>` : '<span class="fn">?</span>'}`).join('')}</div>`;
+    const named = th.named.map((n) => `
+      <div class="item named">
+        <h3>${esc(n.name)}<span class="lbl">${n.label}</span><span class="where">${n.bars[0]}–${n.bars[n.bars.length - 1]}小節目${n.wrap ? '（ループとして）' : ''}</span></h3>
+        <p>${esc(n.desc)}</p>
+        <p style="font-size:12px;color:var(--faint)">度数は ${esc(acc(n.refKey))} で数えた場合です。</p>
+        ${termChips(n.terms)}
+      </div>`).join('');
+    const events = th.events.map((e) => `
+      <div class="item">
+        <h3>${esc(e.title)}<span class="where">${esc(e.bars)}</span></h3>
+        <p>${esc(acc(e.text))}</p>
+        ${termChips(e.terms)}
+      </div>`).join('');
+    const none = !th.named.length && !th.events.length
+      ? `<div class="item"><h3>名前の付いた進行には当てはまりませんでした</h3><p>それでも、上の「流れ」で 安定 → 展開 → 緊張 → 安定 のどこを通っているかを見ると、進行の性格がつかめます。各小節の ${term('degree', '度数')} は、コード譜のコード名の下に出ています。</p></div>` : '';
+    $('progCard').innerHTML = `<div class="kicker">進行の特徴</div>${flow}<div class="items">${named}${events}${none}</div>`;
+  }
+  function renderScale(th) {
+    const sc = th.scale, pent = new Set(sc.pent.pcs);
+    const names = Object.fromEntries(sc.notes.map((n) => [n.pc, acc(n.name)]));
+    const shown = scaleView === 'pent' ? sc.notes.filter((n) => pent.has(n.pc)) : sc.notes;
+    $('scaleCard').innerHTML = `
+      <div class="scale-head">
+        <div>
+          <div class="kicker">この上で弾けるスケール</div>
+          <div class="big" style="font-size:22px">${esc(acc(scaleView === 'pent' ? sc.pent.name : sc.name))}</div>
+          <div class="sub2">${scaleView === 'pent' ? term('pentatonic', 'ペンタトニックとは') : term(sc.term, 'このモードの響き')}</div>
+        </div>
+        <div class="seg" id="scaleSeg"><button data-v="scale" aria-pressed="${scaleView === 'scale'}">7音</button><button data-v="pent" aria-pressed="${scaleView === 'pent'}">ペンタ5音</button></div>
+      </div>
+      <div class="chips">${shown.map((n) => `<span class="chip ${n.pc === sc.tonic ? 'tonic' : pent.has(n.pc) && scaleView === 'scale' ? 'pent' : ''}">${esc(acc(n.name))}</span>`).join('')}</div>
+      ${fretboard(scaleView === 'pent' ? sc.pent.pcs : sc.notes.map((n) => n.pc), sc.tonic, names)}
+      <div class="hint">4弦ベースの指板（12フレットまで）。紫がルート（キーの中心）です。${scaleView === 'scale' ? '枠付きの音はペンタトニックにも入る音。' : ''}</div>`;
+    $('scaleSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; scaleView = b.dataset.v; renderScale(theory); };
+  }
+  function fretboard(pcs, tonic, names) {
+    const set = new Set(pcs), strings = [['G', 43], ['D', 38], ['A', 33], ['E', 28]];
+    const L = 46, R = 8, T = 14, gap = 30, W = 640, H = T * 2 + gap * 3, fw = (W - L - R) / 12.5;
+    const fx = (f) => L + f * fw;            // f番フレットの線
+    const cx = (f) => (f === 0 ? L - 17 : fx(f) - fw / 2);
+    let svg = `<svg class="fret" viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="指板上のスケール">`;
+    for (const f of [3, 5, 7, 9]) svg += `<circle cx="${cx(f)}" cy="${H + 7}" r="2.5" fill="#3a3e46"/>`;
+    svg += `<circle cx="${cx(12) - 5}" cy="${H + 7}" r="2.5" fill="#3a3e46"/><circle cx="${cx(12) + 5}" cy="${H + 7}" r="2.5" fill="#3a3e46"/>`;
+    for (let f = 0; f <= 12; f++) svg += `<line x1="${fx(f)}" y1="${T - 4}" x2="${fx(f)}" y2="${H - T + 4}" stroke="${f ? '#2d3036' : '#8d929b'}" stroke-width="${f ? 1 : 3}"/>`;
+    strings.forEach(([, open], s) => {
+      const y = T + s * gap;
+      svg += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#4a4f58" stroke-width="${1 + s * 0.45}"/>`;
+      for (let f = 0; f <= 12; f++) {
+        const pc = (open + f) % 12;
+        if (!set.has(pc)) continue;
+        const isT = pc === tonic;
+        svg += `<circle cx="${cx(f)}" cy="${y}" r="11.5" fill="${isT ? '#b2a4ff' : '#22252a'}" stroke="${isT ? '#b2a4ff' : '#5d626b'}"/>`;
+        svg += `<text x="${cx(f)}" y="${y + 4}" text-anchor="middle" font-size="11" font-family="-apple-system,sans-serif" font-weight="${isT ? 700 : 500}" fill="${isT ? '#1a1530' : '#c9ccd2'}">${names[pc] || ''}</text>`;
+      }
+    });
+    strings.forEach(([n], s) => { svg += `<text x="2" y="${T + s * gap + 4}" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#5d626b">${n}</text>`; });
+    return svg + '</svg>';
+  }
+
+  // ---------- chord synth (例を聴く / 進行を鳴らす) ----------
+  let synthStop = null;
+  function playChords(names, onStep) {
+    stopSynth();
+    if (!ctx) ctx = new AudioContext();
+    ctx.resume();
+    const out = ctx.createGain(); out.gain.value = 0.16; out.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.connect(out);
+    const dur = 0.95, nodes = [], timers = [];
+    let t = ctx.currentTime + 0.08, idx = 0;
+    names.forEach((nm, i) => {
+      if (nm === '|') { t += 0.45; return; }
+      const c = Th.parseChord(nm); if (!c) return;
+      const iv = Th.QUALITY_IV[c.quality] || [0, 4, 7];
+      // ベースはルート(E1〜G2)、上はG3〜F#4の1オクターブに収めたクローズボイシング
+      const midis = [36 + c.root - (c.root > 7 ? 12 : 0), ...iv.map((x) => 55 + ((c.root + x - 7 + 12) % 12))];
+      midis.forEach((m, j) => {
+        const f = 440 * Math.pow(2, (m - 69) / 12);
+        for (const [type, mul, amp] of [['triangle', 1, j ? 0.5 : 0.9], ['sine', 2, j ? 0.12 : 0.2]]) {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = type; o.frequency.value = f * mul;
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(amp * 0.35, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g).connect(lp); o.start(t); o.stop(t + dur + 0.02); nodes.push(o);
+        }
+      });
+      const step = idx++;
+      timers.push(setTimeout(() => onStep && onStep(i, step), (t - ctx.currentTime) * 1000));
+      t += dur;
+    });
+    timers.push(setTimeout(() => { stopSynth(); }, (t - ctx.currentTime) * 1000 + 50));
+    synthStop = () => { nodes.forEach((o) => { try { o.stop(); } catch (_) {} }); timers.forEach(clearTimeout); out.disconnect(); onStep && onStep(-1, -1); };
+  }
+  function stopSynth() { if (synthStop) { const s = synthStop; synthStop = null; s(); } }
+
+  function playProgression() {
+    if (synthStop) { stopSynth(); return; }
+    stopPlayer();
+    const names = [], barOf = [];
+    take.results.forEach((r, i) => {
+      if (!r.best) return;
+      const d = theory && theory.degrees[i];
+      names.push(d && d.resolvedName ? d.resolvedName : r.best.name); barOf.push(i);
+    });
+    $('playProg').classList.add('on'); $('playProg').textContent = '止める';
+    playChords(names, (i) => {
+      [...$('sheet').children].forEach((el, j) => el.classList.toggle('now', i >= 0 && j === barOf[i]));
+      if (i < 0) { $('playProg').classList.remove('on'); $('playProg').textContent = 'この進行をコードで鳴らす'; }
+    });
+  }
+
+  // ---------- learn drawer ----------
+  function openTerm(id) {
+    const t = Th.GLOSSARY[id]; if (!t) return;
+    stopSynth();
+    const ex = t.example;
+    $('learnBody').innerHTML = `
+      <div class="kicker">用語</div>
+      <h3>${esc(t.title)}</h3>
+      <p>${esc(t.short)}</p>
+      <button class="more" id="moreBtn">もっと読む</button>
+      <p id="moreText" hidden style="margin-top:12px">${esc(t.long)}</p>
+      ${ex ? `<div class="ex"><div class="kicker">例</div>
+        <div class="chips" id="exChips">${ex.map((c, i) => c === '|' ? '<span class="arr" style="color:var(--faint)">/</span>' : `<span class="chip" data-i="${i}">${esc(acc(c).replace('b5', '♭5'))}</span>`).join('')}</div>
+        <button class="ghost" id="exPlay">例を聴く</button></div>` : ''}
+      ${t.related && t.related.length ? `<div class="rel"><div class="kicker">関連</div><div class="chips">${t.related.map((r) => term(r)).join('')}</div></div>` : ''}`;
+    $('moreBtn').onclick = () => { const m = $('moreText'); m.hidden = !m.hidden; $('moreBtn').textContent = m.hidden ? 'もっと読む' : 'たたむ'; };
+    if (ex) $('exPlay').onclick = () => {
+      if (synthStop) return stopSynth();
+      $('exPlay').classList.add('on'); $('exPlay').textContent = '止める';
+      playChords(ex, (i) => {
+        document.querySelectorAll('#exChips .chip').forEach((c) => c.classList.toggle('now', +c.dataset.i === i));
+        if (i < 0 && $('exPlay')) { $('exPlay').classList.remove('on'); $('exPlay').textContent = '例を聴く'; }
+      });
+    };
+    $('learn').classList.add('open'); $('learn').setAttribute('aria-hidden', 'false');
+    $('learn').scrollTop = 0;
+  }
+  function closeLearn() { stopSynth(); $('learn').classList.remove('open'); $('learn').setAttribute('aria-hidden', 'true'); }
+
   // ---------- events ----------
   function setStatus(h) { $('status').innerHTML = h; }
   $('recBtn').onclick = () => (recording ? stop() : start());
@@ -579,14 +981,32 @@
   $('latency').oninput = analyze;
   window.addEventListener('resize', drawRoll);
   window.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space' || /INPUT|SELECT/.test(e.target.tagName)) return;
+    if (e.code !== 'Space' || /INPUT|SELECT/.test(e.target.tagName) || $('learn').classList.contains('open')) return;
     e.preventDefault();
+    if (e.target.tagName === 'BUTTON') e.target.blur(); // ボタンのクリックと二重に動かないように
     recording ? stop() : start();
   });
 
+  $('scopeSeg').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    e.stopPropagation();
+    $('scopeSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    scopeMode = b.dataset.v;
+  };
+  $('scopeWrap').onclick = () => { if (!stream) connect().catch((e) => setStatus('入力に接続できませんでした: ' + e.message)); };
+  $('playProg').onclick = playProgression;
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-term]');
+    if (t) { e.stopPropagation(); openTerm(t.dataset.term); }
+  }, true);
+  $('learnClose').onclick = closeLearn;
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLearn(); });
+
   drawBeats();
   drawRoll();
-  if (location.hash === '#demo') demo();
+  drawScopeIdle();
+  if (location.hash.startsWith('#demo')) demo();
+  const tm = location.hash.match(/term=(\w+)/); if (tm) openTerm(tm[1]);
 })();
 </script>
 </body>

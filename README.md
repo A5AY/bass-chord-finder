@@ -13,6 +13,7 @@
 
 - 録音: Web Audio API（AudioWorklet）。ブラウザ側のノイズ除去・自動音量調整はオフ
 - 音程検出: YIN（`analysis.js`）。約12kHzに間引いてから計算
+- 進行の解説: キー/モード推定、度数、役割（安定・展開・緊張）、名前のある進行（王道進行・カノン進行など）、用語集（`theory.js`）
 - コード推定: 小節内の音を重み付けして集計（拍頭は重く、1拍目は特に重く）し、コードの型（メジャー・マイナー・7th・maj7・m7・m7♭5・dim・aug・sus4）と照合する。1拍目の音と最低音はルートとして加点
 - 3度（長3度・短3度）が鳴っていない小節は「C / Cm」のように両方を表示
 
@@ -31,4 +32,5 @@ python3 -m http.server 8765
 
 ```sh
 node test/analysis.test.js
+node test/theory.test.js
 ```
